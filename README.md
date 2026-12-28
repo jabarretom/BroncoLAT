@@ -1,5 +1,7 @@
 # Kurimoto Navigator 0.10.10 — Multiplataforma
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25727770.svg)](https://doi.org/10.5281/zenodo.25727770)
+
 **Extensión de 3D Slicer para investigación académica en navegación endoluminal virtual y trazado bronquial tomográfico. No validada para uso clínico. No utilizar para guiar biopsias, broncoscopias ni tratamientos.**
 
 [Instalación](#instalación) · [Limitaciones](#limitaciones) · [Citación](#citación) · [Plan de validación](docs/VALIDATION.md)
@@ -57,6 +59,7 @@ El procesamiento está diseñado para ejecutarse localmente. La configuración i
 ## Organización del código
 
 - El ZIP adjunto a la [versión 0.10.10](https://github.com/jabarretom/SlicerKurimotoNavigator/releases/tag/v0.10.10) contiene el código de la versión aprobada.
+- [Código de la versión 0.10.10 extraído del ZIP](https://github.com/jabarretom/SlicerKurimotoNavigator/tree/dac2f592e9e7ccba835347daf39a12092efd59bd/source-upload/kurimoto-0.10.10). Los archivos de código fuente automáticos de la etiqueta de GitHub corresponden a su commit histórico; para instalar, utiliza el ZIP único de la versión o el depositado en Zenodo.
 - `platforms/linux/`, `platforms/windows/` e `installers/` conservan la distribución histórica 0.9.0.
 - `docs/` contiene las referencias y el plan de validación.
 
@@ -64,7 +67,11 @@ Esta distribución no constituye una extensión certificada ni publicada en el c
 
 ## Citación
 
-Si utilizas este software con fines de investigación, cita la versión 0.10.10 mediante su [publicación en GitHub](https://github.com/jabarretom/SlicerKurimotoNavigator/releases/tag/v0.10.10). El DOI específico se incorporará tras depositar esta versión en Zenodo. Cita también el método original y los proyectos externos pertinentes. Consulta las [referencias y dependencias](docs/REFERENCES.md).
+Si utilizas este software con fines de investigación, cita la versión 0.10.10 mediante su [publicación en GitHub](https://github.com/jabarretom/SlicerKurimotoNavigator/releases/tag/v0.10.10). El [DOI específico de la versión 0.10.10](https://doi.org/10.5281/zenodo.25727770) identifica el paquete archivado en Zenodo. DOI general del proyecto (todas las versiones): [10.5281/zenodo.25613291](https://doi.org/10.5281/zenodo.25613291).
+
+Barreto Menéndez, J. A. (2026). *Kurimoto Navigator: software de navegación bronquial endoluminal virtual y trazado bronquial tomográfico* (versión 0.10.10) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25727770
+
+Cita también el método original y los proyectos externos pertinentes. Consulta las [referencias y dependencias](docs/REFERENCES.md).
 
 ## Comentarios y reporte de errores
 
