@@ -1,4 +1,4 @@
-# Kurimoto Navigator 0.9.0 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25613292.svg)](https://doi.org/10.5281/zenodo.25613292)
+# Kurimoto Navigator 0.10.10 — Multiplataforma
 
 **Extensión de 3D Slicer para investigación académica en navegación endoluminal virtual y trazado bronquial tomográfico. No validada para uso clínico. No utilizar para guiar biopsias, broncoscopias ni tratamientos.**
 
@@ -12,26 +12,25 @@ Kurimoto Navigator es una extensión independiente que permite estudiar la anato
 
 ## Descargas
 
-Se conservan sin modificaciones los instaladores de la versión 0.9.0, fechados el 21 de diciembre de 2026. Ambas variantes comparten el motor de inferencia, extracción de ejes y dibujo, con configuraciones propias de cada sistema operativo. No contienen estudios clínicos ni pesos de los modelos de IA.
+**[Descargar Kurimoto Navigator 0.10.10 (ZIP único)](https://github.com/jabarretom/SlicerKurimotoNavigator/releases/download/v0.10.10/34645-win-amd64-KurimotoNavigator-0.10.10-2026-12-27.zip)** · [Notas de la versión](https://github.com/jabarretom/SlicerKurimotoNavigator/releases/tag/v0.10.10)
 
-| Sistema operativo | Paquete para 3D Slicer 5.12.4, revisión 34645, x86-64 |
-| --- | --- |
-| Ubuntu / Linux | [Descargar paquete tar.gz](installers/34645-linux-amd64-KurimotoNavigator-0.9.0-2026-12-21.tar.gz) |
-| Windows | [Descargar paquete zip](installers/34645-win-amd64-KurimotoNavigator-0.9.0-2026-12-21.zip) |
+Paquete original sin modificaciones, probado por el desarrollador en Ubuntu y Windows de 64 bits con 3D Slicer 5.12.4, revisión 34645. Aunque el nombre del archivo contiene `win`, el mismo paquete funcionó en ambos sistemas. macOS no ha sido evaluado.
 
-[Sumas de verificación SHA-256](installers/SHA256SUMS.txt).
+SHA-256: `0a276a05b7a8a04adce5bc3f0b0f141d67c410f670d9a43b9a0d19f9f3e45997`.
+
+La [versión histórica 0.9.0](https://github.com/jabarretom/SlicerKurimotoNavigator/releases/tag/v0.9.0) se conserva sin cambios.
 
 ## Instalación
 
 1. Instala [3D Slicer](https://www.slicer.org/) 5.12.4 (revisión 34645, 64 bits).
-2. Descarga el instalador correspondiente al sistema operativo, sin descomprimirlo.
+2. Descarga el ZIP único de la versión 0.10.10, sin descomprimirlo.
 3. Abre el gestor de extensiones de Slicer (**Extensions Manager → Install from file**), selecciona el paquete y reinicia Slicer.
-4. Abre Kurimoto Navigator y comprueba que se muestra la versión 0.9.0.
+4. Abre Kurimoto Navigator y comprueba que se muestra la versión 0.10.10.
 5. Si es necesario, pulsa **Configurar motor IA (primera instalación)**. La configuración verifica y descarga dependencias y el modelo externo de segmentación en un directorio local privado. Puede requerir conexión a internet, espacio de almacenamiento y tiempo. Utiliza una cuenta normal, no de administrador o root.
 6. Carga una TC de tórax de cortes finos, marca la diana, prepara la revisión local y ejecuta el análisis. Revisa la máscara y la geometría propuesta sobre la TC original antes de explorar el visor virtual y el atlas.
 7. Si el navegador no se abre automáticamente, busca el archivo HTML de navegación dentro de la carpeta local de resultados.
 
-[Instrucciones para Linux](platforms/linux/LEEME-0.9.0.txt) · [Instrucciones para Windows](platforms/windows/LEEME-0.9.0.txt).
+Las instrucciones específicas se incluyen en el paquete. Si tienes una versión anterior instalada, guarda primero tus escenas y proyectos, desinstala solamente la extensión anterior y reinicia Slicer.
 
 ## Funcionalidades
 
@@ -41,6 +40,11 @@ Se conservan sin modificaciones los instaladores de la versión 0.9.0, fechados 
 - Reconstrucción endoluminal virtual de la luz predicha.
 - Esquemas bronquiales sincronizados con las vistas, indicador del eje candidato y revisión tomográfica de estaciones.
 - Pausa opcional en estaciones geométricas y anotaciones anatómicas locales.
+- Navegación virtual restringida a la trayectoria candidata hacia la diana; trazador de cabeza roja y cola verde.
+- Mapas general y lobar con rotación libre y revisión de estaciones.
+- Asistente académico opcional con OpenAI, Claude, Gemini, DeepSeek, LM Studio y Ollama.
+- Guardado, copia y reapertura de sesiones de investigación.
+- Informe PDF con campos editables y espacio para firma digital.
 
 ## Limitaciones
 
@@ -48,25 +52,25 @@ La máscara predicha puede ser incompleta o incorrecta. La conectividad, identid
 
 ## Privacidad y seguridad
 
-El procesamiento está diseñado para ejecutarse localmente. La configuración inicial descarga dependencias y el modelo externo por internet. Las carpetas locales de casos contienen potencialmente datos clínicos sensibles. No compartas TC, DICOM, escenas, imágenes de pacientes, identificadores ni registros con información sensible en GitHub. Revisa cualquier registro antes de compartirlo.
+El procesamiento está diseñado para ejecutarse localmente. La configuración inicial descarga dependencias y el modelo externo por internet. Las carpetas locales de casos contienen potencialmente datos clínicos sensibles. No compartas TC, DICOM, escenas, imágenes de pacientes, identificadores ni registros con información sensible en GitHub. Revisa cualquier registro antes de compartirlo. Si se activa un proveedor de IA remoto, este recibe el texto de la conversación y el contexto anatómico permitido; no introduzcas identificadores de pacientes ni datos clínicos sensibles. No se envían imágenes de TC ni los datos de identificación del PDF al asistente. Las claves API son personales y no deben publicarse.
 
 ## Organización del código
 
-- `platforms/linux/`: código y metadatos exactos del paquete Linux.
-- `platforms/windows/`: código y metadatos exactos del paquete Windows.
-- `installers/`: instaladores congelados y sus sumas SHA-256.
+- El ZIP adjunto a la [versión 0.10.10](https://github.com/jabarretom/SlicerKurimotoNavigator/releases/tag/v0.10.10) contiene el código de la versión aprobada.
+- `platforms/linux/`, `platforms/windows/` e `installers/` conservan la distribución histórica 0.9.0.
+- `docs/` contiene las referencias y el plan de validación.
 
-Esta distribución aún no constituye una extensión lista para compilar y presentar al catálogo oficial de 3D Slicer. La siguiente fase de ingeniería comprende una compilación multiplataforma unificada, versionado reproducible, automatización de pruebas y revisión para el catálogo.
+Esta distribución no constituye una extensión certificada ni publicada en el catálogo oficial de 3D Slicer.
 
 ## Citación
 
-Si utilizas este software con fines de investigación, cita el repositorio y la versión 0.9.0 (véase `CITATION.cff`). Cita también el método original y los proyectos externos pertinentes. Consulta las [referencias y dependencias](docs/REFERENCES.md).
+Si utilizas este software con fines de investigación, cita la versión 0.10.10 mediante su [publicación en GitHub](https://github.com/jabarretom/SlicerKurimotoNavigator/releases/tag/v0.10.10). El DOI específico se incorporará tras depositar esta versión en Zenodo. Cita también el método original y los proyectos externos pertinentes. Consulta las [referencias y dependencias](docs/REFERENCES.md).
 
 ## Comentarios y reporte de errores
 
 Comunica problemas reproducibles, versión del sistema operativo y de Slicer, y mensajes de error sin datos sensibles. Utiliza ejemplos sintéticos cuando sea posible. La validación clínica y la utilización para decisiones asistenciales quedan fuera del alcance de esta versión.
 
-## Cómo citar este software
+## Citación histórica (0.9.0)
 
 Barreto Menéndez, J. A. (2026). *Kurimoto Navigator: software de navegación bronquial endoluminal virtual y trazado bronquial tomográfico* (versión 0.9.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25613292
 
