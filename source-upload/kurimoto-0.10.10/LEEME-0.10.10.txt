@@ -1,0 +1,49 @@
+KURIMOTO NAVIGATOR 0.10.10 — WINDOWS x86-64
+Compilación de prueba 1 · 3D Slicer 5.12.4 revisión 34645
+Autor: Jaime Alberto Barreto Menéndez, neumólogo intervencionista.
+Uso académico exclusivamente. No validado para uso clínico ni para guiar procedimientos.
+
+INSTALACIÓN
+1. Guarde su escena y conserve sus proyectos. Use Slicer sin administrador.
+2. Extensions Manager > Install from file. Seleccione el ZIP sin descomprimir.
+   Si ya tiene Kurimoto Navigator antiguo, desinstale solo la extensión anterior
+   desde el gestor, reinicie Slicer, instale el ZIP y reinicie otra vez.
+   No borre las carpetas de casos ni el motor de Broncoscopia Virtual.
+3. Seleccione Kurimoto Navigator (0.10.10). Compruebe que abre el módulo.
+4. Si falta el motor, pulse Configurar motor IA. La instalación verifica
+   dependencias privadas y, si detecta NVIDIA compatible, comprueba CUDA 12.8.
+   En un motor nuevo puede requerir varios GB de descarga y espacio libre.
+   Esperar hasta que diga listo para análisis local (CUDA o CPU).
+   Si hay problemas, use Ver registro del motor IA.
+5. Cargue una TC de prueba anonimizada, marque la diana, prepare el caso y
+   ejecute el análisis. No cierre Slicer durante la ejecución.
+6. Abra el visor local, pruebe la ruta, los mapas, la nomenclatura y la secuencia.
+   Después pruebe la copia y reapertura de proyectos, chat y PDF editable.
+
+MOTOR PRIVADO
+%LOCALAPPDATA%\KurimotoNavigator\motor-0.10.10
+Registros: %LOCALAPPDATA%\KurimotoNavigator\instalacion_motor.log
+y verificacion_motor.log. Se conserva el motor anterior sin modificarlo.
+El checkpoint Dataset117 se verifica por SHA-256 y puede reutilizarse desde
+las carpetas privadas de versiones anteriores y Broncoscopia Virtual.
+Las librerías CPU/CUDA se instalan de forma privada, sin alterar Slicer
+ni otros motores. CPU queda disponible si falla activar CUDA.
+CUDA se prueba con una convolución 3D real antes de seleccionarlo.
+No se envían datos clínicos para instalar el motor.
+
+COMPATIBILIDAD
+Se conserva el código de segmentación, procesamiento de máscara, centro
+de línea, navegación, mapas, nomenclatura, IA remota/local, sesiones y PDF
+de Ubuntu 0.10.10. Se adapta el inicio del visor al navegador de Windows,
+la supervisión del proceso padre, la selección de carpeta de copia y
+la instalación de dependencias. Si el asistente falla conserva el visor
+estático original. El visor con servidor local es necesario para utilizar
+el chat, la copia y el PDF. Los datos de identificación se escriben en el
+PDF, no se transmiten al asistente. No usar información identificativa
+en el chat.
+
+VALIDACIÓN
+Paquete candidato; las comprobaciones de laboratorio no equivalen a una
+prueba en Windows. Validar por fases y conservar esta versión de Ubuntu
+como referencia. No es certificación clínica ni validación de desempeño.
+El documento HISTORIAL-UBUNTU-0.10.10.txt conserva la historia de desarrollo.

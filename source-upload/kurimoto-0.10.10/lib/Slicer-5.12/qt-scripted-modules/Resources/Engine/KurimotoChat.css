@@ -1,0 +1,20 @@
+.bv-chat{border-top:1px solid #395068;margin-top:18px;padding-top:16px}
+.bv-chat h3{margin-top:0}.bv-chat .chat-log{background:#0f1b2b;border:1px solid #395068;border-radius:9px;padding:10px;min-height:142px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.bv-chat .chat-bubble{border-radius:9px;padding:10px 12px;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;background:#203448;color:#e8f4fa;align-self:flex-start}
+.bv-chat .chat-bubble.user{align-self:flex-end;background:#244b4f;color:#e7f8f6}
+.bv-chat .chat-who{font-weight:650;color:#bde2e6;font-size:12px;margin-bottom:4px}
+.bv-chat .chat-context{font-size:11px;color:#bde2e6;margin-top:6px}
+.bv-chat textarea,.bv-chat input[type=password],.bv-chat input[type=text]{width:100%;color:#e6edf7;background:#101b29;border:1px solid #456079;border-radius:7px;padding:10px;font:inherit;outline-offset:2px;margin-top:5px}
+.bv-chat textarea{min-height:90px;resize:vertical;background:#1c393d;border-color:#4c7478}
+.bv-chat textarea:focus,.bv-chat input:focus{outline:2px solid #67c9d4}
+.bv-chat .chat-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bv-chat .chat-row button{flex:0 1 auto;padding:7px 10px;font-size:12px}
+.bv-chat label.chat-check{display:flex;gap:8px;align-items:start;margin:8px 0;font-size:12px}
+.bv-chat .chat-check input{accent-color:#67c9d4;flex:none;margin:3px 0}
+.bv-chat .chat-state{min-height:1.4em;margin:8px 0;color:#aebdce;font-size:12px}
+.bv-chat .chat-state.error{color:#f4d58a}
+.bv-chat details{margin-top:10px;padding-top:10px}
+.bv-chat #bvchat-provider{width:100%;margin:5px 0}.bv-chat a{color:#9fdee4}
+
+
+.bv-chat{font-size:14px;line-height:1.5;padding:14px;background:#142437;border:1px solid #395068;border-radius:10px}.bv-chat *{box-sizing:border-box}.bv-chat label{display:block;margin-top:10px;color:#b7c4d6;font-size:13px}.bv-chat select{width:100%;margin:5px 0}.bv-chat h3{font-size:16px;color:#bde2e6}.bv-chat details{border-top:1px solid #395068}.bv-chat summary{cursor:pointer;color:#bde2e6;font-weight:600}.bv-chat .fine{font-size:12px;color:#aebdce}.bv-chat button:disabled,.bv-chat select:disabled{opacity:.5;cursor:not-allowed}.bv-chat button{margin:4px 0;font-size:13px}.bv-chat [hidden]{display:none!important}

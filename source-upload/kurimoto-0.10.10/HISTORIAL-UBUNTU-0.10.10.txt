@@ -1,0 +1,204 @@
+KURIMOTO NAVIGATOR 0.10.10 — UBUNTU / LINUX x86-64
+3D Slicer 5.12.4, revisión 34645.
+Navegación endoluminal con fines académicos. No validado para uso clínico.
+Desarrollado por Jaime Barreto, neumólogo intervencionista,
+Hospital Universitario de Santander.
+
+INSTALACIÓN
+1. Guarde las escenas abiertas y conserve sus carpetas de casos y modelos.
+2. En Slicer, Extensions Manager > instalar extensión desde archivo.
+   Seleccione este .tar.gz SIN descomprimirlo. Reinicie Slicer.
+   Si no permite la actualización, desinstale solo Kurimoto Navigator
+   anterior desde el gestor, reinicie, instale y reinicie de nuevo.
+   No borre los casos, ni .totalsegmentator, ni el motor privado.
+   Si además había una copia manual, retire solo su ruta antigua de
+   Edit > Application Settings > Modules > Additional module paths;
+   no quite rutas de otras extensiones.
+3. Seleccione Kurimoto Navigator y confirme que dice 0.10.10.
+4. Espere la comprobación automática. Si pide motor, pulse
+   Configurar motor IA (primera instalación) y confirme como usuario
+   habitual (sin sudo). Puede necesitar Internet y varios GB de espacio.
+   Reutiliza dependencias compatibles y el checkpoint oficial local
+   comprobado; instala faltantes de forma privada, sin cambiar Slicer.
+   Conserva una pareja torch/torchvision utilizable; de no existir,
+   instala la pareja CPU oficial. CUDA automático si torch lo admite.
+5. Espere “Motor IA comprobado: listo para análisis local”.
+   En caso de error, pulse Ver registro del motor IA.
+   Registros y motor: ~/.local/share/KurimotoNavigator (o XDG_DATA_HOME
+   absoluto, conservando el motor previamente instalado).
+6. Cargue TC, marque la diana, prepare revisión local, analice.
+   Puede elegir su carpeta de casos anterior desde el módulo. El valor
+   predeterminado es ~/KurimotoNavigator/casos_locales.
+   Si falla la semilla automática, marque inicio traqueal opcional y
+   repita el paso 3 del módulo (Analizar con IA local).
+7. Abra navegación y atlas. Se usa xdg-open con el entorno original
+   del sistema; la ruta también se copia. Si el navegador no aparece,
+   abra navegacion.html en la carpeta virtual desde el navegador habitual.
+
+FASE 1 — 0.10.0 EXPERIMENTAL
+Segmentación de TC completa con el mismo checkpoint y parámetros de
+inferencia que Broncoscopia Virtual 0.5.24 (incluida gestión de memoria
+CUDA). Se conserva el motor privado de Kurimoto y el código original
+de trazado, estaciones, mapas y visor. La máscara NRRD conserva toda
+la geometría de TC; el NPZ interno recorta solo almacenamiento después
+de inferir, sin perder ningún vóxel de la luz conectada al inicio.
+Inicio manual: se admite conexión proximal de aire por la misma regla
+acotada de Broncoscopia Virtual; no se fabrican puentes. Un inicio
+automático fuera de la máscara requiere marcación manual. Revise
+siempre máscara, inicio y anatomía. No se reutiliza automáticamente
+una máscara al cambiar la diana en esta fase. El mapa general XYZ se añade en 0.10.1; el mapa lobar, la integración
+posterior y el asistente IA se añadirán en otras fases.
+La inferencia completa puede tardar más que la antigua ROI parcial.
+
+DIBUJOS CONSERVADOS DE 0.9.0
+Se conserva el código de centro de línea, navegación, orientación,
+mapas y revisión de la versión Windows 0.9.0 aprobada visualmente.
+La proyección de los rayos de la cámara determina las dimensiones y los
+contornos anidados en el mismo fotograma; E amarilla indica la región
+alcanzada por la punta visible, no una diana demostrada. Ramas blancas
+sin rótulos laterales. Guía verde y punta roja sincronizadas.
+Sin evidencia no se inventa E ni se prolonga el eje. Si se mira el eje
+de frente, la línea puede reducirse a un punto. Genere un nuevo análisis;
+los HTML anteriores no se actualizan solos.
+
+VERIFICACIÓN Y LÍMITES
+Prueba en PythonSlicer 5.12.4 con TC y predicción simuladas: geometría
+NRRD, reconstrucción exacta a partir del NPZ, eje idéntico al de la
+máscara sin recortar, rechazo de inicio sin conexión y generación
+real de revisión, mapa y 21 vistas; comprobación de empaquetado y
+sintaxis. No se probaron interacciones de interfaz en esta compilación.
+No se ha instalado en una sesión real de Slicer de Ubuntu ni ejecutado
+la inferencia neuronal con datos de pacientes en esta compilación.
+No es validación clínica. No usar para guiar procedimientos.
+
+FASE 2 — 0.10.1 EXPERIMENTAL
+Mapa general local con giro XYZ y arrastre X/Y, reset y orientación
+tras un segundo. Proyección ortográfica de la máscara conectada, con
+el mismo convenio geométrico y huella de vóxel de Broncoscopia Virtual;
+sombreado aproximado en navegador y sin servidor. Cámara roja, recorrido
+verde, ruta restante blanca y diana amarilla. El mapa no cambia la
+posición ni permite navegar fuera del eje; los controles originales
+continúan operativos. Los HTML antiguos requieren un nuevo análisis.
+
+Prueba 0.10.1: caso sintético en PythonSlicer con inferencia simulada;
+94 archivos de vistas, mapas y datos del visor idénticos a 0.10.0.
+Verificación de todos los vóxeles exportados. JS ejecutado en Node
+con DOM y Canvas simulados: rotaciones, orientación, reset, arrastre,
+sincronización, estaciones, guía y límite de la ruta. El navegador
+real no pudo iniciarse en este entorno restringido; falta validar
+representación visual y tiempos con una TC real en su equipo.
+
+FASE 3 — 0.10.2 EXPERIMENTAL
+Mapa lobar y árbol de territorios con el algoritmo original BVLobar
+0.5.24 y la regla geométrica BVGuide para los sufijos periféricos.
+Confirmación manual de territorio, segmento y primera subsegmentaria.
+El mapa se sincroniza con la posición de la ruta existente; no se
+puede mover la cámara fuera de ella. Giros XYZ locales. Las anotaciones
+se conservan en memoria durante la sesión HTML; no cambian el eje.
+
+Pruebas de 0.10.2: máscara sintética bilateral con ocho territorios
+reconocidos, igualdad de propietarios de vóxeles respecto a BVLobar,
+paridad geométrica de la ruta y nomenclatura periférica con BVGuide,
+confirmación de territorios, segmentos y primera subsegmentaria,
+rotación y reinicio con DOM/Canvas simulados. Código original de
+segmentación, trazado y mapa general intacto. Falta prueba visual en
+navegador real y evaluación con TC real. No es validación clínica.
+
+FASE 4 — 0.10.3 EXPERIMENTAL
+Clic sobre la ruta verde/blanca de ambos mapas para seleccionar una vista 
+endoluminal existente. No permite explorar ramas fuera del eje ni saltar a 
+la diana fuera de la luz. Si hay superposición de tramos, gire el mapa.
+El mapa lobar limita la selección a sus tramos visibles. El arrastre sigue 
+girando el mapa. La reproducción se detiene al seleccionar una vista.
+
+FASE 5 — 0.10.4 EXPERIMENTAL
+El botón 5 abre el mismo visor por un servidor privado de loopback,
+con asistente conversacional opcional. OpenAI, Claude, Gemini, DeepSeek,
+LM Studio y Ollama. Enter envía; Mayús+Enter agrega una línea.
+No envía imágenes ni TC, coordenadas ni máscaras. Solo texto y, si el usuario
+activa la opción, etiquetas anatómicas de la vista. No introducir datos clínicos
+ni identificativos. Las claves y conversación quedan en memoria del servidor;
+desconectar limpia la sesión; al cambiar de caso o cerrar Slicer se termina.
+Los proveedores de nube facturan por API; modelos configurables. En local,
+abra previamente LM Studio/Ollama y seleccione un modelo descargado.
+Antes de otra segmentación libere memoria GPU del modelo local.
+Si no se inicia el servidor, se abre el visor estático original sin chat.
+
+FASE 6 — 0.10.5 EXPERIMENTAL
+Guardar / actualizar sesión conserva una versión local por análisis en
+virtual/sesion_navegacion.json (posición, orientaciones, preferencias,
+historial de nomenclatura y notas académicas). No guarda chat ni credenciales.
+Para recuperar tras cerrar Slicer, pulse Reabrir análisis guardado y elija
+la carpeta del análisis completado o virtual; pulse Recuperar sesión.
+Conserve TODA la carpeta del análisis: el archivo JSON no sustituye las
+imágenes ni la geometría. La huella vincula la sesión al análisis original.
+No hace falta cargar TC o ejecutar otra segmentación para reabrir el visor.
+No se recupera la escena MRML en Slicer; se recupera la sesión del navegador.
+Guardar vuelve a escribir el último punto guardado; recuperar es explícito.
+No introduzca información identificativa ni claves en las notas.
+Pruebas 0.10.5: 93 archivos de imágenes/datos idénticos a 0.10.4
+con predicción sintética; pruebas de interfaz simulada de guardado y
+recuperación, anotación lobar/segmentaria, ángulos y preferencias; servidor
+local reiniciado, conserva sesión y rechaza archivo incompatible. Pruebas
+de regresión de selección de ruta y adaptadores IA con respuestas simuladas.
+No se ha probado instalación gráfica ni recuperación con TC real.
+
+0.10.8 — COPIA OPCIONAL EN UNA CARPETA (BASE 0.10.5)
+En el visor, "Guardar copia en una carpeta…" permite seleccionar una
+carpeta mediante Zenity (selector del sistema Ubuntu). Crea una subcarpeta
+Kurimoto_fecha_hora_… con el visor y las anotaciones actuales. No modifica
+la carpeta de origen ni guarda conversación, credenciales, TC o escena MRML.
+Para reabrir, use el botón original "Reabrir análisis guardado (sin segmentar)"
+y seleccione esa nueva subcarpeta; después pulse "Recuperar sesión".
+Mover la carpeta completa a otro destino es posible. Los archivos .knav de
+0.10.6/0.10.7 no se abren directamente con esta versión.
+El guardado original 0.10.5 permanece disponible incluso si falta Zenity.
+
+Verificación 0.10.8: archivo principal de Slicer idéntico a 0.10.5
+salvo número de versión; dos proyectos sintéticos nuevos en Slicer 5.12.4
+aislado, con comprobación real del motor privado, modo de marcación,
+punto MRML generado en prueba y exportación del volumen y diana.
+Pruebas de copia, cancelación, guardado original, traslado y reapertura
+en servidor local; igualdad byte a byte de los recursos del visor copiado.
+Selector de escritorio y clic físico sobre TC real pendientes de prueba
+en Ubuntu; no se ejecutó inferencia GPU ni evaluación clínica.
+
+0.10.9 — MAPA SECUENCIAL HACIA LA DIANA (BASE APROBADA 0.10.8)
+En el visor local abierto mediante Slicer, despliegue “Mapa secuencial
+hacia la diana”, encima de la vista endoluminal. La franja horizontal
+muestra el inicio, estaciones en el orden de la ruta y el extremo del
+eje, con esquemas, vistas virtuales y distancias originales. Pulse una
+tarjeta para situarse en la vista correspondiente de la ruta. Las
+estaciones no concluyentes siguen indicadas como tales. La separación
+tridimensional desde el extremo a la diana no representa un conducto
+demostrado. No se crean estaciones ni se infieren nuevos nombres.
+El panel es opcional, se crea al abrirlo y observa la posición del
+visor original; no cambia ni guarda la geometría. No requiere repetir
+el análisis de una sesión anterior compatible. El HTML estático sigue
+igual; el panel aparece en el visor servido localmente desde Slicer.
+
+Verificación: código de Slicer idéntico a 0.10.8 salvo versión, resto
+de motores y guardado idénticos. Dos casos sintéticos nuevos en Slicer
+5.12.4 aislado: comprobación del motor, modo de marcar, punto MRML
+programático y preparación. Pipeline con predicción sintética.
+Pruebas DOM/Canvas simulados: selección, posición activa, sin estaciones,
+una sola vista y dos estaciones sobre el mismo fotograma. Regresión de
+chat y guardado, copia trasladada y reapertura. El navegador gráfico real
+no pudo iniciarse en el entorno aislado; queda pendiente la revisión
+visual e interacción con TC real en Ubuntu. No es validación clínica.
+
+0.10.10 — INFORME ACADÉMICO EDITABLE (BASE APROBADA 0.10.9)
+- En el visor web, pulse Generar informe PDF editable. Se descarga un
+  documento A4 de dos páginas con los resultados geométricos y tres
+  vistas virtuales de la ruta. No requiere instalar dependencias nuevas.
+- Abra el PDF con un lector compatible con formularios AcroForm.
+  Complete la identificación, revisión TC, nomenclatura, valoración
+  y datos del neumólogo. Guarde la copia rellenada desde el lector PDF.
+- El campo de firma está vacío y es de tipo PDF /Sig. Para firmarlo,
+  use un lector que admita firma digital PDF y sus propias credenciales.
+  No todos los navegadores permiten firmar campos PDF.
+- No se envían datos a la IA, ni se copia la conversación o las notas
+  de sesión. La nomenclatura revisada se introduce manualmente en el PDF.
+  El formulario no modifica la segmentación, ruta, mapas ni las sesiones.
+- Contiene vistas derivadas de la máscara: guarde y comparta el PDF
+  con las precauciones correspondientes a información sensible.

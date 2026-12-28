@@ -1,0 +1,37 @@
+<section class="bv-chat" aria-label="Chat académico con IA">
+<h3 id="bvchat-title">Conversación con el asistente · OpenAI</h3>
+<div class="chat-log" id="bvchat-log" role="log" aria-live="polite"></div>
+<label for="bvchat-question">Su pregunta</label>
+<textarea id="bvchat-question" maxlength="2500" placeholder="Ej.: ¿Cómo se nombran las divisiones de RB3?" disabled></textarea>
+<div class="chat-row"><span class="fine">Enter para enviar · Mayús + Enter para nueva línea</span><button type="button" id="bvchat-clear" disabled>Limpiar conversación</button></div>
+<label class="chat-check"><input type="checkbox" id="bvchat-context"> Incluir únicamente la etiqueta anatómica actual (opcional).</label>
+<p class="chat-state" id="bvchat-status" role="status">Configure su clave API para conversar.</p>
+<details id="bvchat-settings" open>
+<summary id="bvchat-summary">Conexión con OpenAI</summary>
+<div id="bvchat-connect">
+<label for="bvchat-provider">Proveedor de IA</label>
+<select id="bvchat-provider"><option value="openai">OpenAI (ChatGPT)</option><option value="claude">Claude (Anthropic)</option><option value="gemini">Gemini (Google)</option><option value="deepseek">DeepSeek</option><option value="local">IA local (LM Studio / Ollama)</option></select>
+<div id="bvchat-remote"><p class="fine">Elija un proveedor y use exclusivamente su clave API. <a id="bvchat-key-link" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Obtener clave API</a>.</p>
+<label for="bvchat-key">Clave API personal</label>
+<input type="password" id="bvchat-key" placeholder="sk-…" autocomplete="off" spellcheck="false" maxlength="512">
+<label for="bvchat-model">Modelo API</label>
+<input type="text" id="bvchat-model" value="gpt-6.1-terra" autocomplete="off" spellcheck="false" maxlength="100">
+</div>
+<div id="bvchat-local" hidden>
+<p class="fine">Busca los modelos descargados disponibles en LM Studio (127.0.0.1:1234) y Ollama (127.0.0.1:11434). Abra el servidor local antes de buscar.</p>
+<label for="bvchat-local-token">Token de LM Studio (solo si el servidor exige autenticación)</label>
+<input type="password" id="bvchat-local-token" autocomplete="off" spellcheck="false" maxlength="512" placeholder="Opcional">
+<button type="button" id="bvchat-scan">Buscar / actualizar modelos locales</button>
+<p class="fine" id="bvchat-scan-status" role="status"></p>
+<label for="bvchat-local-model">Modelo local detectado</label>
+<select id="bvchat-local-model" disabled><option value="">Sin modelos detectados</option></select>
+<p class="fine">No necesita saldo API. Use modelos descargados, sin conectores ni servicios de nube. En Ollama desactive las funciones de nube (modo local). Para evitar falta de memoria GPU, cierre LM Studio o retire el modelo de la memoria antes de iniciar otra segmentación.</p>
+</div>
+<label class="chat-check"><input type="checkbox" id="bvchat-consent"> <span id="bvchat-consent-text">Acepto enviar mis preguntas de texto a OpenAI. No introduciré datos identificativos ni clínicos de pacientes.</span></label>
+<button type="button" id="bvchat-enable">Activar chat</button>
+</div>
+<div id="bvchat-connected" hidden><p class="fine" id="bvchat-model-name"></p><button type="button" id="bvchat-disconnect">Desconectar y borrar clave</button></div>
+<p class="fine">Las API de nube tienen sus propios límites y facturación, independientes de las suscripciones de chat. El modo local utiliza los recursos del PC. La clave y la conversación se mantienen en memoria durante esta sesión; no se guardan en archivos locales. Solo el servicio seleccionado recibe el texto. En modo local la extensión se comunica únicamente con el servidor del propio PC; este puede tener su propia configuración y registros. Para cambiar de proveedor, desconecte primero: se borrarán la clave y la conversación. Las etiquetas opcionales permanecen en el contexto de conversación hasta limpiarlo. No se envían imágenes, TC, máscaras ni coordenadas.</p>
+</details>
+<p class="fine">Asistente académico: sus respuestas pueden contener errores y no constituyen una indicación clínica.</p>
+</section>
