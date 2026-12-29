@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Si utiliza este software en investigaciones o publicaciones científicas, cite esta versión."
-title: "Kurimoto Navigator: software de navegación bronquial endoluminal virtual y trazado bronquial tomográfico"
+title: "Bronco-LAT: Broncoscopia virtual y navegación anatómica bronquial"
 type: software
 authors:
   - family-names: "Barreto Menéndez"
@@ -10,12 +10,13 @@ authors:
 version: "0.10.10"
 date-released: "2026-12-28"
 doi: "10.5281/zenodo.25727770"
-repository-code: "https://github.com/jabarretom/SlicerKurimotoNavigator"
+repository-code: "https://github.com/jabarretom/BroncoLAT"
 url: "https://doi.org/10.5281/zenodo.25727770"
 keywords:
   - broncoscopia virtual
   - neumología intervencionista
   - navegación bronquial
+  - trazado bronquial
   - método de Kurimoto
   - segmentación bronquial
   - inteligencia artificial
